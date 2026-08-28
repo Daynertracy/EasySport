@@ -1,0 +1,1689 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    color: #18212f;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* =========================================================
+   VARIÁVEIS
+========================================================= */
+
+:root {
+    --principal: #0b5ed7;
+    --principal-escura: #084298;
+    --secundaria: #111827;
+    --fundo: #f4f6f9;
+    --branco: #ffffff;
+    --texto: #18212f;
+    --texto-claro: #667085;
+    --borda: #e4e7ec;
+    --sucesso: #198754;
+    --vermelho: #dc3545;
+    --sombra: 0 10px 30px rgba(16, 24, 40, 0.08);
+    --sombra-forte: 0 15px 40px rgba(16, 24, 40, 0.15);
+    --raio: 14px;
+}
+
+
+/* =========================================================
+   CARROSSEL / HERO
+========================================================= */
+
+.hero {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    background: #101828;
+}
+
+.carousel {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+
+    transform: scale(1.05);
+
+    transition:
+        opacity 0.8s ease,
+        transform 5s ease;
+}
+
+.slide.ativo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* Escurecimento das imagens */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 15, 30, 0.92) 0%,
+            rgba(8, 15, 30, 0.65) 45%,
+            rgba(8, 15, 30, 0.20) 100%
+        );
+
+    color: white;
+}
+
+.hero-content {
+    width: min(1200px, 90%);
+    margin: auto;
+    padding: 40px 0;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    padding: 7px 14px;
+    margin-bottom: 18px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.10);
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    max-width: 700px;
+
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.05;
+
+    margin-bottom: 20px;
+
+    font-weight: 800;
+}
+
+.hero p {
+    max-width: 600px;
+
+    font-size: 19px;
+
+    color: rgba(255,255,255,0.85);
+
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    border: none;
+    border-radius: 8px;
+
+    padding: 14px 24px;
+
+    background: var(--principal);
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: 0.25s;
+}
+
+.hero-button:hover {
+    background: #0a58ca;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   BOTÕES DO CARROSSEL
+========================================================= */
+
+.carousel-btn {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+
+    background: rgba(0,0,0,0.35);
+    color: white;
+
+    font-size: 20px;
+
+    z-index: 5;
+
+    transition: 0.25s;
+}
+
+.carousel-btn:hover {
+    background: rgba(0,0,0,0.65);
+}
+
+.anterior {
+    left: 25px;
+}
+
+.proximo {
+    right: 25px;
+}
+
+
+/* Indicadores */
+
+.carousel-indicators {
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 8px;
+
+    z-index: 5;
+}
+
+.indicador {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.45);
+
+    transition: 0.3s;
+}
+
+.indicador.ativo {
+    width: 28px;
+    border-radius: 20px;
+    background: white;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    min-height: 72px;
+
+    padding: 0 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255,255,255,0.97);
+
+    border-bottom: 1px solid var(--borda);
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo-menu {
+    font-size: 25px;
+    font-weight: 800;
+
+    color: var(--secundaria);
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+.logo-menu span {
+    color: var(--principal);
+}
+
+.menu-links {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.menu-links button {
+    border: none;
+    background: transparent;
+
+    padding: 24px 11px;
+
+    color: #344054;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.menu-links button:hover {
+    color: var(--principal);
+    background: #f2f6fc;
+}
+
+.menu-mobile {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    font-size: 27px;
+
+    color: var(--secundaria);
+}
+
+
+/* =========================================================
+   ABAS
+========================================================= */
+
+.aba {
+    display: none;
+
+    min-height: 600px;
+
+    padding: 70px 0;
+}
+
+.aba.ativa {
+    display: block;
+
+    animation: aparecer 0.35s ease;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+
+/* =========================================================
+   TÍTULOS
+========================================================= */
+
+.titulo-secao {
+    margin-bottom: 40px;
+}
+
+.titulo-secao > span {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    color: var(--principal);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.titulo-secao h2 {
+    margin-bottom: 10px;
+
+    color: var(--secundaria);
+
+    font-size: clamp(28px, 4vw, 40px);
+
+    line-height: 1.2;
+}
+
+.titulo-secao p {
+    max-width: 700px;
+
+    color: var(--texto-claro);
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   CARDS DE NOTÍCIAS
+========================================================= */
+
+.noticias-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+}
+
+.noticia-card {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+
+    transition: 0.3s;
+}
+
+.noticia-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--sombra-forte);
+}
+
+.noticia-imagem {
+    position: relative;
+
+    height: 220px;
+
+    overflow: hidden;
+
+    background: #d0d5dd;
+}
+
+.noticia-imagem img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: 0.5s;
+}
+
+.noticia-card:hover .noticia-imagem img {
+    transform: scale(1.06);
+}
+
+.categoria {
+    position: absolute;
+
+    left: 15px;
+    bottom: 15px;
+
+    padding: 6px 10px;
+
+    border-radius: 6px;
+
+    background: rgba(0,0,0,0.70);
+    color: white;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.noticia-conteudo {
+    padding: 22px;
+}
+
+.data-noticia {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--principal);
+
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.noticia-conteudo h3 {
+    margin-bottom: 10px;
+
+    color: var(--secundaria);
+
+    font-size: 20px;
+
+    line-height: 1.3;
+}
+
+.noticia-conteudo p {
+    margin-bottom: 18px;
+
+    color: var(--texto-claro);
+
+    font-size: 14px;
+}
+
+.noticia-conteudo button {
+    border: none;
+
+    background: transparent;
+
+    color: var(--principal);
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.noticia-conteudo button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   ATALHOS
+========================================================= */
+
+.atalhos {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-top: 50px;
+}
+
+.atalho {
+    padding: 25px;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.atalho:hover {
+    transform: translateY(-4px);
+
+    border-color: #b8c8e6;
+}
+
+.atalho-icone {
+    margin-bottom: 12px;
+
+    font-size: 32px;
+}
+
+.atalho h3 {
+    margin-bottom: 5px;
+
+    font-size: 17px;
+}
+
+.atalho p {
+    color: var(--texto-claro);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FILTROS DE NOTÍCIAS
+========================================================= */
+
+.filtros {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.filtro {
+    padding: 10px 17px;
+
+    border: 1px solid var(--borda);
+    border-radius: 30px;
+
+    background: white;
+
+    color: #475467;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.filtro:hover,
+.filtro.ativo {
+    border-color: var(--principal);
+
+    background: var(--principal);
+
+    color: white;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+========================================================= */
+
+.formulario-container {
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 40px;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+
+    box-shadow: var(--sombra);
+}
+
+.form-titulo {
+    margin-bottom: 25px;
+}
+
+.form-titulo h3 {
+    margin-bottom: 4px;
+
+    color: var(--secundaria);
+
+    font-size: 21px;
+}
+
+.form-titulo p {
+    color: var(--texto-claro);
+
+    font-size: 14px;
+}
+
+.endereco-titulo,
+.pagamento-titulo {
+    margin-top: 40px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid var(--borda);
+}
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.campo {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    margin-bottom: 7px;
+
+    color: #344054;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+
+    background: white;
+
+    color: var(--texto);
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--principal);
+
+    box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.10);
+}
+
+
+/* =========================================================
+   PAGAMENTOS
+========================================================= */
+
+.pagamentos {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.pagamento-option {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 18px;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.pagamento-option:hover {
+    border-color: #9db6dd;
+}
+
+.pagamento-option input {
+    accent-color: var(--principal);
+}
+
+.pagamento-option > span {
+    font-size: 25px;
+}
+
+.pagamento-option strong {
+    display: block;
+
+    color: var(--secundaria);
+
+    font-size: 14px;
+}
+
+.pagamento-option small {
+    display: block;
+
+    color: var(--texto-claro);
+
+    font-size: 11px;
+}
+
+.termos {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin: 25px 0;
+
+    color: var(--texto-claro);
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.termos input {
+    margin-top: 4px;
+
+    accent-color: var(--principal);
+}
+
+.botao-principal {
+    width: 100%;
+
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--principal);
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.botao-principal:hover {
+    background: var(--principal-escura);
+
+    transform: translateY(-1px);
+}
+
+.mensagem-cadastro {
+    margin-top: 15px;
+
+    text-align: center;
+
+    color: var(--sucesso);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   EVENTOS / INGRESSOS
+========================================================= */
+
+.eventos-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.evento-card {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+
+    transition: 0.3s;
+}
+
+.evento-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: var(--sombra-forte);
+}
+
+.evento-card > img {
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+}
+
+.evento-info {
+    padding: 24px;
+}
+
+.evento-info > span {
+    color: var(--principal);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.evento-info h3 {
+    margin: 8px 0 15px;
+
+    font-size: 20px;
+}
+
+.evento-info p {
+    margin-bottom: 5px;
+
+    color: var(--texto-claro);
+
+    font-size: 13px;
+}
+
+.evento-info button {
+    width: 100%;
+
+    margin-top: 18px;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--principal);
+    color: white;
+
+    font-weight: bold;
+
+    transition: 0.25s;
+}
+
+.evento-info button:hover {
+    background: var(--principal-escura);
+}
+
+
+/* =========================================================
+   ONDE ASSISTIR
+========================================================= */
+
+.esportes-botoes {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-bottom: 35px;
+}
+
+.esportes-botoes button {
+    padding: 20px;
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    background: white;
+
+    color: var(--secundaria);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: var(--sombra);
+
+    transition: 0.25s;
+}
+
+.esportes-botoes button:hover {
+    border-color: var(--principal);
+
+    color: var(--principal);
+
+    transform: translateY(-3px);
+}
+
+.info-esporte {
+    min-height: 250px;
+
+    padding: 35px;
+
+    border-radius: var(--raio);
+
+    background: white;
+
+    border: 1px solid var(--borda);
+
+    box-shadow: var(--sombra);
+}
+
+.info-placeholder {
+    text-align: center;
+
+    padding: 35px;
+}
+
+.info-placeholder span {
+    font-size: 45px;
+}
+
+.info-placeholder h3 {
+    margin: 10px 0;
+
+    font-size: 22px;
+}
+
+.info-placeholder p {
+    color: var(--texto-claro);
+}
+
+
+/* =========================================================
+   ANÁLISES / IA
+========================================================= */
+
+.analise-aviso {
+    padding: 20px 25px;
+
+    margin-bottom: 30px;
+
+    border-left: 4px solid var(--principal);
+    border-radius: 8px;
+
+    background: white;
+
+    box-shadow: var(--sombra);
+}
+
+.analise-aviso strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--secundaria);
+}
+
+.analise-aviso p {
+    color: var(--texto-claro);
+
+    font-size: 14px;
+}
+
+.esportes-apostas {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.esportes-apostas button {
+    padding: 20px;
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    background: white;
+
+    color: var(--secundaria);
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: 0.25s;
+}
+
+.esportes-apostas button:hover {
+    border-color: var(--principal);
+
+    color: var(--principal);
+
+    transform: translateY(-2px);
+}
+
+.analise-card {
+    max-width: 600px;
+
+    margin: 35px auto 0;
+
+    padding: 35px;
+
+    text-align: center;
+
+    border-radius: var(--raio);
+
+    background: white;
+
+    box-shadow: var(--sombra);
+}
+
+.analise-card h3 {
+    margin-bottom: 8px;
+}
+
+.analise-card p {
+    margin-bottom: 20px;
+
+    color: var(--texto-claro);
+}
+
+.analise-card .botao-principal {
+    max-width: 300px;
+}
+
+
+/* =========================================================
+   TABELAS
+========================================================= */
+
+.campeonatos {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+.campeonato {
+    padding: 11px 17px;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    background: white;
+
+    color: #475467;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.campeonato:hover,
+.campeonato.ativo {
+    background: var(--principal);
+
+    border-color: var(--principal);
+
+    color: white;
+}
+
+.tabela-container {
+    overflow: hidden;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+}
+
+.tabela-container h3 {
+    padding: 22px;
+
+    border-bottom: 1px solid var(--borda);
+
+    font-size: 19px;
+}
+
+.tabela-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 650px;
+}
+
+th {
+    padding: 15px;
+
+    background: #f8f9fb;
+
+    color: #475467;
+
+    text-align: left;
+
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 15px;
+
+    border-top: 1px solid var(--borda);
+
+    color: #344054;
+
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+.dados-aviso {
+    padding: 15px 22px;
+
+    border-top: 1px solid var(--borda);
+
+    color: var(--texto-claro);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   VÍDEOS
+========================================================= */
+
+.video-principal {
+    overflow: hidden;
+
+    margin-bottom: 45px;
+
+    padding: 10px;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+}
+
+.video-wrapper {
+    position: relative;
+
+    width: 100%;
+
+    padding-bottom: 56.25%;
+
+    overflow: hidden;
+
+    border-radius: 9px;
+
+    background: #101828;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+.videos-gravados h3 {
+    margin-bottom: 20px;
+
+    font-size: 24px;
+}
+
+.videos-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.video-card {
+    padding-bottom: 20px;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: var(--sombra);
+}
+
+.video-placeholder {
+    height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #111827;
+
+    color: white;
+
+    font-size: 40px;
+}
+
+.video-card h4 {
+    padding: 18px 18px 5px;
+
+    font-size: 17px;
+}
+
+.video-card p {
+    padding: 0 18px;
+
+    color: var(--texto-claro);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.rodape {
+    margin-top: 0;
+
+    background: #101828;
+
+    color: white;
+}
+
+.rodape-container {
+    width: min(1200px, 90%);
+
+    margin: auto;
+
+    padding: 55px 0;
+
+    display: grid;
+
+    grid-template-columns: 2fr repeat(3, 1fr);
+
+    gap: 50px;
+}
+
+.rodape-logo h2 {
+    margin-bottom: 10px;
+
+    font-size: 28px;
+}
+
+.rodape-logo h2 span {
+    color: #4c8df6;
+}
+
+.rodape-logo p {
+    max-width: 280px;
+
+    color: #98a2b3;
+
+    font-size: 14px;
+}
+
+.rodape-links {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+.rodape-links h3 {
+    margin-bottom: 15px;
+
+    font-size: 14px;
+}
+
+.rodape-links button {
+    margin-bottom: 8px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #98a2b3;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+.rodape-links button:hover {
+    color: white;
+}
+
+.rodape-final {
+    padding: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.10);
+
+    text-align: center;
+
+    color: #98a2b3;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .menu {
+        padding: 0 4%;
+    }
+
+    .menu-links button {
+        padding: 24px 7px;
+
+        font-size: 11px;
+    }
+
+    .noticias-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .atalhos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .eventos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .esportes-botoes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .rodape-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Celulares */
+
+@media (max-width: 760px) {
+
+    body {
+        font-size: 14px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        height: 430px;
+    }
+
+    .hero-content {
+        width: 86%;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .carousel-btn {
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+    }
+
+    .anterior {
+        left: 12px;
+    }
+
+    .proximo {
+        right: 12px;
+    }
+
+
+    /* MENU MOBILE */
+
+    .menu {
+        min-height: 65px;
+
+        padding: 0 5%;
+    }
+
+    .menu-mobile {
+        display: block;
+    }
+
+    .menu-links {
+        display: none;
+
+        position: absolute;
+
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 10px;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        background: white;
+
+        border-bottom: 1px solid var(--borda);
+
+        box-shadow: var(--sombra);
+    }
+
+    .menu-links.aberto {
+        display: flex;
+    }
+
+    .menu-links button {
+        width: 100%;
+
+        padding: 13px;
+
+        text-align: left;
+
+        border-radius: 7px;
+
+        font-size: 14px;
+    }
+
+
+    /* ABAS */
+
+    .aba {
+        padding: 50px 0;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+
+    /* NOTÍCIAS */
+
+    .noticias-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .noticia-imagem {
+        height: 210px;
+    }
+
+
+    /* ATALHOS */
+
+    .atalhos {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* FORMULÁRIO */
+
+    .formulario-container {
+        padding: 25px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-completo {
+        grid-column: auto;
+    }
+
+    .pagamentos {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* INGRESSOS */
+
+    .eventos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .evento-card > img {
+        height: 210px;
+    }
+
+
+    /* ONDE ASSISTIR */
+
+    .esportes-botoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .esportes-botoes button {
+        padding: 17px 10px;
+
+        font-size: 13px;
+    }
+
+
+    /* ANÁLISES */
+
+    .esportes-apostas {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* TABELAS */
+
+    .campeonatos {
+        display: grid;
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .campeonato {
+        width: 100%;
+
+        padding: 12px 8px;
+    }
+
+
+    /* VÍDEOS */
+
+    .videos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-placeholder {
+        height: 200px;
+    }
+
+
+    /* RODAPÉ */
+
+    .rodape-container {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 35px;
+    }
+
+    .rodape-logo {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* Celulares pequenos */
+
+@media (max-width: 450px) {
+
+    .hero {
+        height: 410px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-button {
+        width: 100%;
+    }
+
+    .titulo-secao h2 {
+        font-size: 28px;
+    }
+
+    .esportes-botoes {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rodape-container {
+        grid-template-columns: 1fr;
+    }
+
+    .rodape-logo {
+        grid-column: auto;
+    }
+
+}
+

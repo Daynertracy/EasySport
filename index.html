@@ -1,0 +1,1542 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="EasySport - Notícias, resultados, tabelas, ingressos e tudo sobre esportes.">
+    <meta name="author" content="EasySport">
+
+    <title>EasySport | O mundo dos esportes em um só lugar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         CABEÇALHO / CARROSSEL
+    ====================================================== -->
+
+    <header class="hero">
+
+        <div class="carousel">
+
+            <div class="slide ativo"
+                 style="background-image: url('imagens/banner1.jpg');">
+            </div>
+
+            <div class="slide"
+                 style="background-image: url('imagens/banner2.jpg');">
+            </div>
+
+            <div class="slide"
+                 style="background-image: url('imagens/banner4.jpg');">
+            </div>
+
+    
+
+        </div>
+
+        <div class="hero-overlay">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">🏆 EASYSPORT</span>
+
+                <h1>O mundo dos esportes<br>em um só lugar</h1>
+
+                <p>
+                    Notícias, resultados, tabelas, ingressos,
+                    transmissões e muito mais.
+                </p>
+
+                <button class="hero-button"
+                        onclick="abrirAba('noticias')">
+                    Ver últimas notícias
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Botões do carrossel -->
+
+        <button class="carousel-btn anterior"
+                onclick="slideAnterior()">
+            ❮
+        </button>
+
+        <button class="carousel-btn proximo"
+                onclick="proximoSlide()">
+            ❯
+        </button>
+
+        <div class="carousel-indicators">
+            <span class="indicador ativo"></span>
+            <span class="indicador"></span>
+            <span class="indicador"></span>
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MENU PRINCIPAL
+    ====================================================== -->
+
+    <nav class="menu">
+
+        <div class="logo-menu"
+             onclick="abrirAba('home')">
+            Easy<span>Sport</span>
+        </div>
+
+        <button class="menu-mobile"
+                onclick="abrirMenu()">
+            ☰
+        </button>
+
+        <div class="menu-links" id="menuLinks">
+
+            <button onclick="abrirAba('home')">
+                🏠 Início
+            </button>
+
+            <button onclick="abrirAba('noticias')">
+                📰 Notícias
+            </button>
+
+            <button onclick="abrirAba('cadastro')">
+                👤 Cadastro
+            </button>
+
+            <button onclick="abrirAba('ingressos')">
+                🎟️ Ingressos
+            </button>
+
+            <button onclick="abrirAba('assistir')">
+                📺 Onde Assistir
+            </button>
+
+            <button onclick="abrirAba('apostas')">
+                🤖 Análises
+            </button>
+
+            <button onclick="abrirAba('tabela')">
+                🏆 Tabelas
+            </button>
+
+            <button onclick="abrirAba('tempoReal')">
+                🔴 Ao Vivo
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+         CONTEÚDO PRINCIPAL
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             INÍCIO
+        ================================================== -->
+
+        <section id="home" class="aba ativa">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+                    <span>EM DESTAQUE</span>
+                    <h2>Últimas notícias do mundo dos esportes</h2>
+                    <p>
+                        Acompanhe as principais informações,
+                        resultados e acontecimentos esportivos.
+                    </p>
+                </div>
+
+
+                <!-- Notícias principais -->
+
+                <div class="noticias-grid">
+
+                    <article class="noticia-card destaque">
+
+                        <div class="noticia-imagem">
+                            <img src="imagens/noticia1.jpg"
+                                 alt="Notícia de futebol">
+                            <span class="categoria">
+                                ⚽ Futebol
+                            </span>
+                        </div>
+
+                        <div class="noticia-conteudo">
+
+                            <span class="data-noticia">
+                                Últimas notícias
+                            </span>
+
+                            <h3>
+                                Futebol brasileiro em destaque
+                            </h3>
+
+                            <p>
+                                Confira as principais informações,
+                                resultados e novidades do futebol.
+                            </p>
+
+                            <button onclick="abrirAba('noticias')">
+                                Ler notícias →
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="noticia-card">
+
+                        <div class="noticia-imagem">
+
+                            <img src="img/esporte2.jpg"
+                                 alt="Notícia de basquete">
+
+                            <span class="categoria">
+                                🏀 Basquete
+                            </span>
+
+                        </div>
+
+                        <div class="noticia-conteudo">
+
+                            <span class="data-noticia">
+                                Esportes
+                            </span>
+
+                            <h3>
+                                Tudo sobre o mundo do basquete
+                            </h3>
+
+                            <p>
+                                Jogos, resultados, estatísticas
+                                e novidades.
+                            </p>
+
+                            <button onclick="abrirAba('noticias')">
+                                Ver mais →
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="noticia-card">
+
+                        <div class="noticia-imagem">
+
+                            <img src="img/esporte3.jpg"
+                                 alt="Notícia esportiva">
+
+                            <span class="categoria">
+                                🏆 Esportes
+                            </span>
+
+                        </div>
+
+                        <div class="noticia-conteudo">
+
+                            <span class="data-noticia">
+                                EasySport
+                            </span>
+
+                            <h3>
+                                Acompanhe seu esporte favorito
+                            </h3>
+
+                            <p>
+                                Informações de diversas modalidades
+                                em um único lugar.
+                            </p>
+
+                            <button onclick="abrirAba('noticias')">
+                                Ver notícias →
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Atalhos -->
+
+                <div class="atalhos">
+
+                    <div class="atalho"
+                         onclick="abrirAba('ingressos')">
+
+                        <div class="atalho-icone">🎟️</div>
+
+                        <h3>Ingressos</h3>
+
+                        <p>
+                            Encontre eventos esportivos.
+                        </p>
+
+                    </div>
+
+
+                    <div class="atalho"
+                         onclick="abrirAba('assistir')">
+
+                        <div class="atalho-icone">📺</div>
+
+                        <h3>Onde assistir</h3>
+
+                        <p>
+                            Descubra onde acompanhar os jogos.
+                        </p>
+
+                    </div>
+
+
+                    <div class="atalho"
+                         onclick="abrirAba('tabela')">
+
+                        <div class="atalho-icone">🏆</div>
+
+                        <h3>Tabelas</h3>
+
+                        <p>
+                            Classificações e campeonatos.
+                        </p>
+
+                    </div>
+
+
+                    <div class="atalho"
+                         onclick="abrirAba('tempoReal')">
+
+                        <div class="atalho-icone">🔴</div>
+
+                        <h3>Ao Vivo</h3>
+
+                        <p>
+                            Acompanhe transmissões.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             NOTÍCIAS
+        ================================================== -->
+
+        <section id="noticias" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>NOTÍCIAS</span>
+
+                    <h2>Últimas notícias esportivas</h2>
+
+                    <p>
+                        Acompanhe as principais notícias do mundo
+                        dos esportes.
+                    </p>
+
+                </div>
+
+
+                <!-- Filtros -->
+
+                <div class="filtros">
+
+                    <button class="filtro ativo">
+                        Todas
+                    </button>
+
+                    <button class="filtro">
+                        ⚽ Futebol
+                    </button>
+
+                    <button class="filtro">
+                        🏀 Basquete
+                    </button>
+
+                    <button class="filtro">
+                        🏐 Vôlei
+                    </button>
+
+                    <button class="filtro">
+                        🎾 Tênis
+                    </button>
+
+                    <button class="filtro">
+                        🏎️ Automobilismo
+                    </button>
+
+                </div>
+
+
+                <div id="listaNoticias"
+                     class="noticias-grid">
+
+                    <!--
+                    As notícias reais serão carregadas
+                    posteriormente através do backend/API.
+                    -->
+
+                    <article class="noticia-card">
+
+                        <div class="noticia-imagem">
+
+                            <img src="img/esporte1.jpg"
+                                 alt="Futebol">
+
+                            <span class="categoria">
+                                ⚽ Futebol
+                            </span>
+
+                        </div>
+
+                        <div class="noticia-conteudo">
+
+                            <span class="data-noticia">
+                                EasySport
+                            </span>
+
+                            <h3>
+                                Notícias de futebol
+                            </h3>
+
+                            <p>
+                                As principais notícias do futebol
+                                serão carregadas automaticamente.
+                            </p>
+
+                            <button>
+                                Ler notícia →
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="noticia-card">
+
+                        <div class="noticia-imagem">
+
+                            <img src="img/esporte2.jpg"
+                                 alt="Basquete">
+
+                            <span class="categoria">
+                                🏀 Basquete
+                            </span>
+
+                        </div>
+
+                        <div class="noticia-conteudo">
+
+                            <span class="data-noticia">
+                                EasySport
+                            </span>
+
+                            <h3>
+                                Notícias de basquete
+                            </h3>
+
+                            <p>
+                                Jogos, resultados e informações
+                                atualizadas.
+                            </p>
+
+                            <button>
+                                Ler notícia →
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CADASTRO
+        ================================================== -->
+
+        <section id="cadastro" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>CONTA EASYSPORT</span>
+
+                    <h2>Crie sua conta</h2>
+
+                    <p>
+                        Cadastre seus dados para aproveitar
+                        todos os recursos do EasySport.
+                    </p>
+
+                </div>
+
+
+                <div class="formulario-container">
+
+                    <form id="formCadastro"
+                          onsubmit="enviarCadastro(event)">
+
+
+                        <div class="form-titulo">
+
+                            <h3>Dados pessoais</h3>
+
+                            <p>
+                                Preencha seus dados abaixo.
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="campo">
+
+                                <label for="nome">
+                                    Nome completo *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nome"
+                                    name="nome"
+                                    placeholder="Digite seu nome completo"
+                                    required>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="cpf">
+                                    CPF *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cpf"
+                                    name="cpf"
+                                    placeholder="000.000.000-00"
+                                    maxlength="14"
+                                    required>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="dataNascimento">
+                                    Data de nascimento *
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="dataNascimento"
+                                    name="dataNascimento"
+                                    required>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="telefone">
+                                    Telefone / WhatsApp *
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="telefone"
+                                    name="telefone"
+                                    placeholder="(00) 00000-0000"
+                                    required>
+
+                            </div>
+
+
+                            <div class="campo campo-completo">
+
+                                <label for="email">
+                                    E-mail *
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="seuemail@email.com"
+                                    required>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="senha">
+                                    Senha *
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="senha"
+                                    name="senha"
+                                    placeholder="Crie uma senha"
+                                    minlength="8"
+                                    required>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="confirmarSenha">
+                                    Confirmar senha *
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="confirmarSenha"
+                                    name="confirmarSenha"
+                                    placeholder="Digite a senha novamente"
+                                    minlength="8"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-titulo endereco-titulo">
+
+                            <h3>Endereço</h3>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="campo">
+
+                                <label for="cep">
+                                    CEP
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cep"
+                                    name="cep"
+                                    placeholder="00000-000">
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="estado">
+                                    Estado
+                                </label>
+
+                                <select id="estado"
+                                        name="estado">
+
+                                    <option value="">
+                                        Selecione
+                                    </option>
+
+                                    <option>AC</option>
+                                    <option>AL</option>
+                                    <option>AP</option>
+                                    <option>AM</option>
+                                    <option>BA</option>
+                                    <option>CE</option>
+                                    <option>DF</option>
+                                    <option>ES</option>
+                                    <option>GO</option>
+                                    <option>MA</option>
+                                    <option>MT</option>
+                                    <option>MS</option>
+                                    <option>MG</option>
+                                    <option>PA</option>
+                                    <option>PB</option>
+                                    <option>PR</option>
+                                    <option>PE</option>
+                                    <option>PI</option>
+                                    <option>RJ</option>
+                                    <option>RN</option>
+                                    <option>RS</option>
+                                    <option>RO</option>
+                                    <option>RR</option>
+                                    <option>SC</option>
+                                    <option>SP</option>
+                                    <option>SE</option>
+                                    <option>TO</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="cidade">
+                                    Cidade
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="cidade"
+                                    name="cidade">
+
+                            </div>
+
+
+                            <div class="campo">
+
+                                <label for="numero">
+                                    Número
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="numero"
+                                    name="numero">
+
+                            </div>
+
+
+                            <div class="campo campo-completo">
+
+                                <label for="endereco">
+                                    Endereço
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="endereco"
+                                    name="endereco"
+                                    placeholder="Rua, avenida...">
+
+                            </div>
+
+
+                            <div class="campo campo-completo">
+
+                                <label for="complemento">
+                                    Complemento
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="complemento"
+                                    name="complemento"
+                                    placeholder="Apartamento, casa, bloco...">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-titulo pagamento-titulo">
+
+                            <h3>Forma de pagamento</h3>
+
+                            <p>
+                                Escolha uma opção.
+                            </p>
+
+                        </div>
+
+
+                        <div class="pagamentos">
+
+                            <label class="pagamento-option">
+
+                                <input
+                                    type="radio"
+                                    name="pagamento"
+                                    value="pix"
+                                    required>
+
+                                <span>
+                                    💠
+                                </span>
+
+                                <div>
+                                    <strong>Pix</strong>
+                                    <small>Pagamento instantâneo</small>
+                                </div>
+
+                            </label>
+
+
+                            <label class="pagamento-option">
+
+                                <input
+                                    type="radio"
+                                    name="pagamento"
+                                    value="cartao">
+
+                                <span>
+                                    💳
+                                </span>
+
+                                <div>
+                                    <strong>Cartão</strong>
+                                    <small>Crédito ou débito</small>
+                                </div>
+
+                            </label>
+
+
+                            <label class="pagamento-option">
+
+                                <input
+                                    type="radio"
+                                    name="pagamento"
+                                    value="boleto">
+
+                                <span>
+                                    🧾
+                                </span>
+
+                                <div>
+                                    <strong>Boleto</strong>
+                                    <small>Pagamento bancário</small>
+                                </div>
+
+                            </label>
+
+                        </div>
+
+
+                        <label class="termos">
+
+                            <input
+                                type="checkbox"
+                                id="termos"
+                                required>
+
+                            <span>
+                                Li e concordo com os termos de uso
+                                e a política de privacidade.
+                            </span>
+
+                        </label>
+
+
+                        <button
+                            type="submit"
+                            class="botao-principal">
+
+                            Criar minha conta
+
+                        </button>
+
+
+                        <p id="msgCadastro"
+                           class="mensagem-cadastro">
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INGRESSOS
+        ================================================== -->
+
+        <section id="ingressos" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>EVENTOS</span>
+
+                    <h2>Ingressos esportivos</h2>
+
+                    <p>
+                        Encontre eventos e partidas para assistir
+                        presencialmente.
+                    </p>
+
+                </div>
+
+
+                <div class="eventos-grid">
+
+
+                    <article class="evento-card">
+
+                        <img src="img/esporte1.jpg"
+                             alt="Futebol">
+
+                        <div class="evento-info">
+
+                            <span>⚽ FUTEBOL</span>
+
+                            <h3>
+                                Próximos jogos de futebol
+                            </h3>
+
+                            <p>
+                                🗓️ Consulte datas e horários
+                            </p>
+
+                            <p>
+                                📍 Consulte o estádio
+                            </p>
+
+                            <button
+                                onclick="abrirAba('cadastro')">
+
+                                Comprar ingresso
+
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="evento-card">
+
+                        <img src="img/esporte2.jpg"
+                             alt="Basquete">
+
+                        <div class="evento-info">
+
+                            <span>🏀 BASQUETE</span>
+
+                            <h3>
+                                Próximos jogos de basquete
+                            </h3>
+
+                            <p>
+                                🗓️ Consulte datas e horários
+                            </p>
+
+                            <p>
+                                📍 Consulte a arena
+                            </p>
+
+                            <button
+                                onclick="abrirAba('cadastro')">
+
+                                Comprar ingresso
+
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="evento-card">
+
+                        <img src="img/esporte3.jpg"
+                             alt="Vôlei">
+
+                        <div class="evento-info">
+
+                            <span>🏐 VÔLEI</span>
+
+                            <h3>
+                                Próximos jogos de vôlei
+                            </h3>
+
+                            <p>
+                                🗓️ Consulte datas e horários
+                            </p>
+
+                            <p>
+                                📍 Consulte o ginásio
+                            </p>
+
+                            <button
+                                onclick="abrirAba('cadastro')">
+
+                                Comprar ingresso
+
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ONDE ASSISTIR
+        ================================================== -->
+
+        <section id="assistir" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>TRANSMISSÕES</span>
+
+                    <h2>Onde assistir?</h2>
+
+                    <p>
+                        Escolha uma modalidade para descobrir
+                        onde acompanhar as competições.
+                    </p>
+
+                </div>
+
+
+                <div class="esportes-botoes">
+
+                    <button onclick="mostrarInfo('futebol')">
+                        ⚽ Futebol
+                    </button>
+
+                    <button onclick="mostrarInfo('basquete')">
+                        🏀 Basquete
+                    </button>
+
+                    <button onclick="mostrarInfo('volei')">
+                        🏐 Vôlei
+                    </button>
+
+                    <button onclick="mostrarInfo('tenis')">
+                        🎾 Tênis
+                    </button>
+
+                    <button onclick="mostrarInfo('formula1')">
+                        🏎️ Fórmula 1
+                    </button>
+
+                    <button onclick="mostrarInfo('lutas')">
+                        🥊 Lutas
+                    </button>
+
+                    <button onclick="mostrarInfo('motogp')">
+                        🏍️ MotoGP
+                    </button>
+
+                    <button onclick="mostrarInfo('outros')">
+                        🏆 Outros esportes
+                    </button>
+
+                </div>
+
+
+                <div id="infoAssistir"
+                     class="info-esporte">
+
+                    <div class="info-placeholder">
+
+                        <span>📺</span>
+
+                        <h3>
+                            Escolha um esporte
+                        </h3>
+
+                        <p>
+                            Clique em uma das opções acima
+                            para visualizar as informações.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ANÁLISES / IA
+        ================================================== -->
+
+        <section id="apostas" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>ANÁLISE ESPORTIVA</span>
+
+                    <h2>Inteligência para analisar partidas</h2>
+
+                    <p>
+                        Consulte estatísticas e análises para
+                        entender melhor o desempenho das equipes.
+                    </p>
+
+                </div>
+
+
+                <div class="analise-aviso">
+
+                    <strong>
+                        🤖 Análise com inteligência artificial
+                    </strong>
+
+                    <p>
+                        As análises serão baseadas em estatísticas,
+                        histórico e desempenho dos times.
+                        Nenhuma previsão garante o resultado de
+                        uma partida.
+                    </p>
+
+                </div>
+
+
+                <div class="esportes-apostas">
+
+                    <button onclick="abrirAba('cadastro')">
+                        ⚽ Futebol
+                    </button>
+
+                    <button onclick="abrirAba('cadastro')">
+                        🏀 Basquete
+                    </button>
+
+                    <button onclick="abrirAba('cadastro')">
+                        🏐 Vôlei
+                    </button>
+
+                    <button onclick="abrirAba('cadastro')">
+                        🎾 Tênis
+                    </button>
+
+                    <button onclick="abrirAba('cadastro')">
+                        🏎️ Fórmula 1
+                    </button>
+
+                    <button onclick="abrirAba('cadastro')">
+                        🥊 Lutas
+                    </button>
+
+                </div>
+
+
+                <div class="analise-card">
+
+                    <h3>
+                        🔒 Faça seu cadastro
+                    </h3>
+
+                    <p>
+                        Para utilizar os recursos personalizados
+                        do EasySport, crie sua conta.
+                    </p>
+
+                    <button
+                        class="botao-principal"
+                        onclick="abrirAba('cadastro')">
+
+                        Criar conta
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TABELAS
+        ================================================== -->
+
+        <section id="tabela" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>CAMPEONATOS</span>
+
+                    <h2>Tabelas e classificações</h2>
+
+                    <p>
+                        Consulte as classificações dos principais
+                        campeonatos.
+                    </p>
+
+                </div>
+
+
+                <div class="campeonatos">
+
+                    <button class="campeonato ativo">
+                        🇧🇷 Brasileirão
+                    </button>
+
+                    <button class="campeonato">
+                        🏆 Champions League
+                    </button>
+
+                    <button class="campeonato">
+                        🏴 Premier League
+                    </button>
+
+                    <button class="campeonato">
+                        🇪🇸 La Liga
+                    </button>
+
+                    <button class="campeonato">
+                        🏀 NBA
+                    </button>
+
+                    <button class="campeonato">
+                        🇧🇷 NBB
+                    </button>
+
+                    <button class="campeonato">
+                        🏐 Superliga
+                    </button>
+
+                    <button class="campeonato">
+                        🏎️ Fórmula 1
+                    </button>
+
+                </div>
+
+
+                <div class="tabela-container">
+
+                    <h3>
+                        Campeonato Brasileiro
+                    </h3>
+
+                    <div class="tabela-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Pos.</th>
+                                    <th>Equipe</th>
+                                    <th>PTS</th>
+                                    <th>J</th>
+                                    <th>V</th>
+                                    <th>E</th>
+                                    <th>D</th>
+                                    <th>SG</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>1</td>
+                                    <td>Equipe</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+
+                                <tr>
+                                    <td>2</td>
+                                    <td>Equipe</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+
+                                <tr>
+                                    <td>3</td>
+                                    <td>Equipe</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                    <td>--</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="dados-aviso">
+                        As tabelas serão conectadas a dados
+                        esportivos reais na próxima etapa.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             AO VIVO
+        ================================================== -->
+
+        <section id="tempoReal" class="aba">
+
+            <div class="container">
+
+                <div class="titulo-secao">
+
+                    <span>LIVE</span>
+
+                    <h2>Jogos e transmissões</h2>
+
+                    <p>
+                        Acompanhe transmissões ao vivo e vídeos
+                        esportivos.
+                    </p>
+
+                </div>
+
+
+                <div class="video-principal">
+
+                    <div class="video-wrapper">
+
+                        <iframe
+                            src="https://www.youtube.com/embed/live_stream?channel=SEU_CANAL"
+                            title="EasySport - Transmissão ao vivo"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+                </div>
+
+
+                <div class="videos-gravados">
+
+                    <h3>
+                        🎬 Jogos e vídeos gravados
+                    </h3>
+
+                    <div class="videos-grid">
+
+                        <div class="video-card">
+
+                            <div class="video-placeholder">
+                                ▶
+                            </div>
+
+                            <h4>
+                                Jogos anteriores
+                            </h4>
+
+                            <p>
+                                Confira partidas e conteúdos
+                                esportivos gravados.
+                            </p>
+
+                        </div>
+
+
+                        <div class="video-card">
+
+                            <div class="video-placeholder">
+                                ▶
+                            </div>
+
+                            <h4>
+                                Melhores momentos
+                            </h4>
+
+                            <p>
+                                Os principais momentos das
+                                partidas.
+                            </p>
+
+                        </div>
+
+
+                        <div class="video-card">
+
+                            <div class="video-placeholder">
+                                ▶
+                            </div>
+
+                            <h4>
+                                Conteúdos esportivos
+                            </h4>
+
+                            <p>
+                                Notícias, análises e entrevistas.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         RODAPÉ
+    ====================================================== -->
+
+    <footer class="rodape">
+
+        <div class="rodape-container">
+
+            <div class="rodape-logo">
+
+                <h2>
+                    Easy<span>Sport</span>
+                </h2>
+
+                <p>
+                    O mundo dos esportes em um só lugar.
+                </p>
+
+            </div>
+
+
+            <div class="rodape-links">
+
+                <h3>Navegação</h3>
+
+                <button onclick="abrirAba('home')">
+                    Início
+                </button>
+
+                <button onclick="abrirAba('noticias')">
+                    Notícias
+                </button>
+
+                <button onclick="abrirAba('ingressos')">
+                    Ingressos
+                </button>
+
+                <button onclick="abrirAba('assistir')">
+                    Onde assistir
+                </button>
+
+            </div>
+
+
+            <div class="rodape-links">
+
+                <h3>Esportes</h3>
+
+                <button onclick="abrirAba('noticias')">
+                    Futebol
+                </button>
+
+                <button onclick="abrirAba('noticias')">
+                    Basquete
+                </button>
+
+                <button onclick="abrirAba('noticias')">
+                    Vôlei
+                </button>
+
+                <button onclick="abrirAba('noticias')">
+                    Automobilismo
+                </button>
+
+            </div>
+
+
+            <div class="rodape-links">
+
+                <h3>EasySport</h3>
+
+                <button onclick="abrirAba('cadastro')">
+                    Criar conta
+                </button>
+
+                <button onclick="abrirAba('tabela')">
+                    Tabelas
+                </button>
+
+                <button onclick="abrirAba('tempoReal')">
+                    Ao vivo
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="rodape-final">
+
+            <p>
+                © 2026 EasySport. Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
